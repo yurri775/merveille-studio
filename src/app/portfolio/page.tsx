@@ -35,7 +35,7 @@ export default async function Portfolio() {
               <Link className="button" href="/inspirations">Parcourir les styles</Link>
             </div>
             <div className="portfolio-grid">
-              {lockInspirations.slice(0, 3).map((item) => <article className="portfolio-card" key={item.title}><Image src={item.image} alt={item.alt} width={760} height={1000} unoptimized sizes="(max-width:760px) 90vw, 30vw"/><div className="card-meta"><strong>{item.title}</strong></div><span className="artist-credit">Référence coiffure · {item.photographer}</span></article>)}
+              {lockInspirations.slice(0, 3).map((item) => <article className="portfolio-card" key={item.title}><Image src={item.image} alt={item.alt} width={760} height={1000} sizes="(max-width:760px) 90vw, 30vw"/><div className="card-meta"><strong>{item.title}</strong></div><span className="artist-credit">Référence coiffure · {item.credit}</span></article>)}
             </div>
           </section>
         )}

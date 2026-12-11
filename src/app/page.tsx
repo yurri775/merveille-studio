@@ -38,14 +38,13 @@ export default async function Home() {
               alt={heroLockPhoto.alt}
               fill
               priority
-              unoptimized
               sizes="(max-width:760px) 90vw, 48vw"
             />
             <div className="hero-stamp" aria-hidden="true"><span>soin<br />&amp;<br />expression</span></div>
             <div className="hero-note">
               <span className="caption">Coiffure de référence · 01</span>
               <div className="serif hero-note-title">La beauté du geste</div>
-              <a className="caption hero-photo-credit" href={heroLockPhoto.source} target="_blank" rel="noreferrer">Référence coiffure · {heroLockPhoto.photographer}</a>
+              <a className="caption hero-photo-credit" href={heroLockPhoto.source} target="_blank" rel="noreferrer">Référence coiffure · {heroLockPhoto.credit}</a>
             </div>
             <span className="hero-index caption">Locks · Carnet créatif</span>
           </Reveal>
@@ -69,12 +68,12 @@ export default async function Home() {
           <div className="portfolio-grid">
             {lockInspirations.slice(0, 3).map((item, index) => (
               <Link className="portfolio-card" href="/inspirations" key={item.title}>
-                <Image src={item.image} alt={item.alt} width={760} height={1000} unoptimized sizes="(max-width:760px) 45vw, 32vw" />
+                <Image src={item.image} alt={item.alt} width={760} height={1000} sizes="(max-width:760px) 45vw, 32vw" />
                 <div className="card-meta">
                   <strong>{item.title}</strong>
                   <span className="caption">0{index + 1} / Locks</span>
                 </div>
-                <span className="artist-credit">Référence coiffure · {item.photographer}</span>
+                <span className="artist-credit">Référence coiffure · {item.credit}</span>
               </Link>
             ))}
           </div>
@@ -95,7 +94,7 @@ export default async function Home() {
             <div className="service-list">
               {services.slice(0, 4).map((service, index) => (
                 <article className="service-row" key={service.id}>
-                  <Image className="service-row-image" src={(servicePhotoById[service.id] || lockInspirations[index]).image} alt={(servicePhotoById[service.id] || lockInspirations[index]).alt} width={72} height={72} unoptimized />
+                  <Image className="service-row-image" src={(servicePhotoById[service.id] || lockInspirations[index]).image} alt={(servicePhotoById[service.id] || lockInspirations[index]).alt} width={72} height={72} />
                   <span className="service-num caption">0{index + 1}</span>
                   <h3>{service.name}</h3>
                   <p>{service.description}</p>
@@ -111,8 +110,8 @@ export default async function Home() {
 
         <section className="section wrap about" aria-labelledby="about-title">
           <div className="about-visual">
-            <Image className="about-image" src={studioLockPhoto.image} alt={studioLockPhoto.alt} width={900} height={1100} unoptimized sizes="(max-width:760px) 100vw, 42vw" />
-            <a className="about-image-label caption" href={studioLockPhoto.source} target="_blank" rel="noreferrer">Référence coiffure · {studioLockPhoto.photographer}</a>
+            <Image className="about-image" src={studioLockPhoto.image} alt={studioLockPhoto.alt} width={900} height={1100} sizes="(max-width:760px) 100vw, 42vw" />
+            <a className="about-image-label caption" href={studioLockPhoto.source} target="_blank" rel="noreferrer">Référence coiffure · {studioLockPhoto.credit}</a>
           </div>
           <div className="about-copy">
             <span className="eyebrow">03 — La personne derrière le geste</span>

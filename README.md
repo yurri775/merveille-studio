@@ -77,7 +77,7 @@ Les tests Vitest couvrent la validation du payload. Les tests Playwright couvren
 
 - Les textes légaux sont des brouillons à compléter. Aucune adresse, localisation, coordonnée ou preuve sociale n’a été inventée.
 - Le site est déployé sur Vercel à `https://merveille-studio-ashy.vercel.app` et son code est publié sur GitHub.
-- Les photos visibles sont des références publiées par Locksy Shop, pas des réalisations de Merveille. Les tarifs et durées restent indicatifs et à confirmer.
+- Les photos auto-hébergées dans `public/images/locksy/` sont des références publiées par Locksy Shop, pas des réalisations de Merveille. Les tarifs et durées restent indicatifs et à confirmer.
 - Les notifications Resend et Twilio doivent encore être configurées pour envoyer de vrais emails et SMS.
 - Le calendrier admin présente les rendez-vous en liste ; rappels automatiques avant le jour du rendez-vous restent à finaliser.
 - Les tests d’intégration/e2e, la limitation anti-abus au niveau edge, et la mesure Lighthouse ne sont pas inclus dans cette première implémentation.

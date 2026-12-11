@@ -22,12 +22,12 @@ export default function Inspirations() {
           {lockInspirations.map((item, index) => (
             <article className="inspiration-card" key={item.title}>
               <a href={item.source} target="_blank" rel="noreferrer" aria-label={`Voir la référence ${item.title} sur le site Locksy Shop`}>
-                <Image src={item.image} alt={item.alt} width={760} height={1000} unoptimized sizes="(max-width:760px) 46vw, (max-width:1100px) 30vw, 22vw" />
+                <Image src={item.image} alt={item.alt} width={760} height={1000} sizes="(max-width:760px) 46vw, (max-width:1100px) 30vw, 22vw" />
               </a>
               <div className="inspiration-meta">
                 <span className="caption">{String(index + 1).padStart(2, "0")} · {item.note}</span>
                 <h2>{item.title}</h2>
-                <a className="photo-credit" href={item.source} target="_blank" rel="noreferrer">Référence coiffure · {item.photographer}</a>
+                <a className="photo-credit" href={item.source} target="_blank" rel="noreferrer">Référence coiffure · {item.credit}</a>
               </div>
             </article>
           ))}

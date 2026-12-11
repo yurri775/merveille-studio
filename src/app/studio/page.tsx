@@ -12,8 +12,8 @@ export default function Studio() {
         <header className="page-intro"><span className="eyebrow">À propos · Merveille</span><h1>Créer avec<br /><em>les racines.</em></h1></header>
         <section className="about section" style={{ paddingTop: 0 }}>
           <div className="about-visual">
-            <Image className="about-image" src={studioLockPhoto.image} alt={studioLockPhoto.alt} width={900} height={1100} unoptimized />
-            <a className="about-image-label caption" href={studioLockPhoto.source} target="_blank" rel="noreferrer">Coiffure de référence · {studioLockPhoto.photographer}</a>
+            <Image className="about-image" src={studioLockPhoto.image} alt={studioLockPhoto.alt} width={900} height={1100} />
+            <a className="about-image-label caption" href={studioLockPhoto.source} target="_blank" rel="noreferrer">Coiffure de référence · {studioLockPhoto.credit}</a>
           </div>
           <div className="about-copy">
             <h2>Moi, c’est<br /><em>Merveille.</em></h2>

@@ -44,8 +44,8 @@ export default async function Services() {
             return (
               <article className="service-feature" id={service.id} key={service.id}>
                 <Link className="service-feature-image" href="/inspirations" aria-label={`Voir les exemples de ${service.name}`}>
-                  <Image src={photo.image} alt={photo.alt} fill unoptimized sizes="(max-width:760px) 100vw, 48vw" />
-                  <span className="service-image-credit">Référence · {photo.photographer}</span>
+                  <Image src={photo.image} alt={photo.alt} fill sizes="(max-width:760px) 100vw, 48vw" />
+                  <span className="service-image-credit">Référence · {photo.credit}</span>
                 </Link>
                 <div className="service-feature-copy">
                   <span className="eyebrow">{String(index + 1).padStart(2, "0")} · {note.label}</span>

@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { getServices } from "@/lib/public-data";
-import { heroLockPhoto, lockInspirations, studioLockPhoto } from "@/lib/inspirations";
+import { heroLockPhoto, lockInspirations, servicePhotoById, studioLockPhoto } from "@/lib/inspirations";
 import { SiteShell } from "@/components/site-shell";
 import { Reveal } from "@/components/reveal";
 
@@ -22,8 +21,8 @@ export default async function Home() {
               culture et expression personnelle.
             </p>
             <div className="hero-actions">
-              <Link className="button" href="/reservation">Imaginer un rendez-vous <ArrowUpRight size={16} /></Link>
-              <Link className="quiet-link" href="/prestations">Voir les prestations <ArrowDown size={14} /></Link>
+              <Link className="button" href="/reservation">Imaginer un rendez-vous</Link>
+              <Link className="quiet-link" href="/prestations">Voir les prestations</Link>
             </div>
             <div className="hero-signature-row">
               <span className="caption">Un studio indépendant</span>
@@ -36,16 +35,17 @@ export default async function Home() {
             <Image
               className="hero-image"
               src={heroLockPhoto.image}
-              alt="Portrait d’un homme noir portant des locks — photo d’inspiration"
+              alt={heroLockPhoto.alt}
               fill
               priority
+              unoptimized
               sizes="(max-width:760px) 90vw, 48vw"
             />
             <div className="hero-stamp" aria-hidden="true"><span>soin<br />&amp;<br />expression</span></div>
             <div className="hero-note">
-              <span className="caption">Photo d’inspiration · 01</span>
+              <span className="caption">Coiffure de référence · 01</span>
               <div className="serif hero-note-title">La beauté du geste</div>
-              <a className="caption hero-photo-credit" href={heroLockPhoto.source} target="_blank" rel="noreferrer">Photo · {heroLockPhoto.photographer} / Pexels ↗</a>
+              <a className="caption hero-photo-credit" href={heroLockPhoto.source} target="_blank" rel="noreferrer">Référence coiffure · {heroLockPhoto.photographer}</a>
             </div>
             <span className="hero-index caption">Locks · Carnet créatif</span>
           </Reveal>
@@ -63,18 +63,18 @@ export default async function Home() {
             </div>
             <div className="section-intro">
               <p>Un espace pour les gestes, les textures et les idées qui inspirent Merveille.</p>
-              <Link className="text-link" href="/inspirations">Voir les 10 inspirations ↗</Link>
+              <Link className="text-link" href="/inspirations">Voir les 10 inspirations</Link>
             </div>
           </div>
           <div className="portfolio-grid">
             {lockInspirations.slice(0, 3).map((item, index) => (
-              <Link className="portfolio-card" href="/inspirations" key={item.source}>
-                <Image src={item.image} alt={`${item.title} sur une personne noire — photo d’inspiration`} width={760} height={900} sizes="(max-width:760px) 45vw, 32vw" />
+              <Link className="portfolio-card" href="/inspirations" key={item.title}>
+                <Image src={item.image} alt={item.alt} width={760} height={1000} unoptimized sizes="(max-width:760px) 45vw, 32vw" />
                 <div className="card-meta">
                   <strong>{item.title}</strong>
                   <span className="caption">0{index + 1} / Locks</span>
                 </div>
-                <span className="artist-credit">Photo · {item.photographer} / Pexels</span>
+                <span className="artist-credit">Référence coiffure · {item.photographer}</span>
               </Link>
             ))}
           </div>
@@ -95,23 +95,24 @@ export default async function Home() {
             <div className="service-list">
               {services.slice(0, 4).map((service, index) => (
                 <article className="service-row" key={service.id}>
+                  <Image className="service-row-image" src={(servicePhotoById[service.id] || lockInspirations[index]).image} alt={(servicePhotoById[service.id] || lockInspirations[index]).alt} width={72} height={72} unoptimized />
                   <span className="service-num caption">0{index + 1}</span>
                   <h3>{service.name}</h3>
                   <p>{service.description}</p>
                   <span className="duration">{service.duration} min</span>
                   <span className="price">{service.price} €</span>
-                  <Link className="text-link" href={`/reservation?service=${service.id}`}>Choisir ↗</Link>
+                  <Link className="text-link" href={`/reservation?service=${service.id}`}>Choisir</Link>
                 </article>
               ))}
             </div>
-            <Link className="services-more" href="/prestations">Voir le détail des prestations <ArrowUpRight size={16} /></Link>
+            <Link className="services-more" href="/prestations">Voir les prestations et tarifs</Link>
           </div>
         </section>
 
         <section className="section wrap about" aria-labelledby="about-title">
           <div className="about-visual">
-            <Image className="about-image" src={studioLockPhoto.image} alt="Un coiffeur noir travaille les locks d’un client noir — photo d’inspiration" width={900} height={1100} sizes="(max-width:760px) 100vw, 42vw" />
-            <a className="about-image-label caption" href={studioLockPhoto.source} target="_blank" rel="noreferrer">Photo · {studioLockPhoto.photographer} / Pexels · image de référence</a>
+            <Image className="about-image" src={studioLockPhoto.image} alt={studioLockPhoto.alt} width={900} height={1100} unoptimized sizes="(max-width:760px) 100vw, 42vw" />
+            <a className="about-image-label caption" href={studioLockPhoto.source} target="_blank" rel="noreferrer">Référence coiffure · {studioLockPhoto.photographer}</a>
           </div>
           <div className="about-copy">
             <span className="eyebrow">03 — La personne derrière le geste</span>
@@ -119,7 +120,7 @@ export default async function Home() {
             <p>Moi, c’est Merveille. Étudiante en art et passionnée de coiffure, j’explore les locks comme un espace de création, de culture et d’expression personnelle.</p>
             <p>Je pratique pendant mon temps libre et j’organise les rendez-vous autour de mon emploi du temps étudiant. Chaque rencontre commence par une conversation, pour imaginer la suite ensemble.</p>
             <div className="signature">Merveille</div>
-            <Link className="text-link" href="/studio">Découvrir le studio ↗</Link>
+            <Link className="text-link" href="/studio">Découvrir le studio</Link>
           </div>
         </section>
 
@@ -131,13 +132,13 @@ export default async function Home() {
             <article><span className="caption">02 / Choisir</span><p>Consultez les dates et horaires réellement ouverts.</p></article>
             <article><span className="caption">03 / Confirmer</span><p>Envoyez votre demande. Le rendez-vous reste à confirmer.</p></article>
           </div>
-          <Link className="button" href="/reservation">Voir les disponibilités <ArrowUpRight size={16} /></Link>
+          <Link className="button" href="/reservation">Voir les disponibilités</Link>
         </section>
 
         <section className="final-cta">
           <span className="eyebrow" style={{ color: "var(--sand)" }}>05 — À votre tour</span>
           <h2>On imagine<br />la suite ?</h2>
-          <Link className="button" href="/reservation">Choisir un rendez-vous <ArrowUpRight size={16} /></Link>
+          <Link className="button" href="/reservation">Choisir un rendez-vous</Link>
         </section>
       </main>
     </SiteShell>

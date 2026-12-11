@@ -68,15 +68,16 @@ Les tests Vitest couvrent la validation du payload. Les tests Playwright couvren
 ## Mise en production
 
 1. Valider les prix, les durées, les disponibilités, les textes juridiques et les informations de contact.
-2. Remplacer les images de démonstration par des images autorisées et vérifier les textes alternatifs.
-3. Définir les variables dans Vercel, appliquer les migrations sur le projet Supabase de production et promouvoir le rôle administrateur.
-4. Régler `NEXT_PUBLIC_APP_URL` sur le domaine final, puis `DEMO_MODE=false`.
-5. Tester une réservation, la confirmation administrative, l’annulation, les emails et les changements d’heure avant d’ouvrir les réservations.
+2. Garder les références Locksy Shop créditées et séparées des réalisations personnelles de Merveille ; ajouter ses propres photos avec accord des personnes photographiées.
+3. Vérifier les variables Vercel et la configuration du rôle administrateur Supabase.
+4. Configurer `RESEND_API_KEY`, `EMAIL_FROM` et les identifiants Twilio pour activer les notifications.
+5. Régler `NEXT_PUBLIC_APP_URL` sur le domaine public, puis vérifier une réservation de bout en bout.
 
 ## Limites actuelles
 
 - Les textes légaux sont des brouillons à compléter. Aucune adresse, localisation, coordonnée ou preuve sociale n’a été inventée.
-- Les photos et tarifs visibles sont des exemples explicitement signalés.
+- Le site est déployé sur Vercel à `https://merveille-studio-ashy.vercel.app` et son code est publié sur GitHub.
+- Les photos visibles sont des références publiées par Locksy Shop, pas des réalisations de Merveille. Les tarifs et durées restent indicatifs et à confirmer.
+- Les notifications Resend et Twilio doivent encore être configurées pour envoyer de vrais emails et SMS.
 - Le calendrier admin présente les rendez-vous en liste ; rappels automatiques avant le jour du rendez-vous restent à finaliser.
 - Les tests d’intégration/e2e, la limitation anti-abus au niveau edge, et la mesure Lighthouse ne sont pas inclus dans cette première implémentation.
-- Aucune configuration externe ni déploiement public n’a été effectué.

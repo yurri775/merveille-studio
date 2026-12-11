@@ -7,10 +7,11 @@ const sans = Space_Grotesk({ subsets: ["latin"], variable: "--font-sans", displa
 const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://merveille-studio-ashy.vercel.app"),
   title: { default: "merveille. — L’art des racines", template: "%s — merveille." },
-  description: "Locks & Creative Studio. Des racines. Du caractère. De la créativité.",
+  description: "Locks, entretien et coiffures créatives. Découvrez les inspirations de Merveille et demandez un rendez-vous en ligne.",
   robots: process.env.DEMO_MODE === "true" ? { index: false, follow: false } : undefined,
-  openGraph: { title: "merveille. — L’art des racines", description: "Locks & Creative Studio", type: "website" },
+  openGraph: { title: "merveille. — L’art des racines", description: "Locks, entretien et coiffures créatives par Merveille.", siteName: "merveille.", locale: "fr_FR", type: "website" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

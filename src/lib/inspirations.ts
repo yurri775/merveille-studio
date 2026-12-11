@@ -1,24 +1,26 @@
+const locksyTariffs = "https://www.locksyshop.com/tarifs-et-rdv?cat=locks";
+
+// Réalisations de référence publiées par Locksy Shop. Elles sont créditées et
+// restent clairement séparées des réalisations personnelles de Merveille.
 export const lockInspirations = [
-  { title: "Starter locs", note: "Les premiers pas", photographer: "Mad Knoxx Deluxe", source: "https://www.pexels.com/photo/young-man-with-starter-locs-hairdo-17942391/", image: "https://images.pexels.com/photos/17942391/pexels-photo-17942391.jpeg?auto=compress&cs=tinysrgb&w=1000" },
-  { title: "Création des locks", note: "Le geste en salon", photographer: "Evlogia Pictures", source: "https://www.pexels.com/photo/barber-making-dreadlocks-on-mans-hair-18523828/", image: "https://images.pexels.com/photos/18523828/pexels-photo-18523828.jpeg?auto=compress&cs=tinysrgb&w=1000" },
-  { title: "Locks courtes", note: "Courtes et affirmées", photographer: "Evlogia Pictures", source: "https://www.pexels.com/photo/man-with-short-dreadlocks-and-a-beard-in-sunglasses-15326155/", image: "https://images.pexels.com/photos/15326155/pexels-photo-15326155.jpeg?auto=compress&cs=tinysrgb&w=1000" },
-  { title: "Chignon de locks", note: "Une attache haute", photographer: "Jaycee300s", source: "https://www.pexels.com/photo/disc-jockey-with-a-dreadlocks-bun-sitting-on-a-mixer-16756722/", image: "https://images.pexels.com/photos/16756722/pexels-photo-16756722.jpeg?auto=compress&cs=tinysrgb&w=1000" },
-  { title: "Locks mi-longues", note: "Du mouvement et du volume", photographer: "Brett Sayles", source: "https://www.pexels.com/photo/men-with-dreadlock-hairstyles-3990849/", image: "https://images.pexels.com/photos/3990849/pexels-photo-3990849.jpeg?auto=compress&cs=tinysrgb&w=1000" },
-  { title: "Locks longues", note: "Une longueur libre", photographer: "Truth Enock", source: "https://www.pexels.com/photo/a-person-with-dreadlocks-hair-6680474/", image: "https://images.pexels.com/photos/6680474/pexels-photo-6680474.jpeg?auto=compress&cs=tinysrgb&w=1000" },
-  { title: "Locks en portrait", note: "La texture en détail", photographer: "Artem Podrez", source: "https://www.pexels.com/photo/close-up-photo-of-a-man-with-dreadlocks-7773976/", image: "https://images.pexels.com/photos/7773976/pexels-photo-7773976.jpeg?auto=compress&cs=tinysrgb&w=1000" },
-  { title: "Locks avec headband", note: "Accessoire et caractère", photographer: "Brett Sayles", source: "https://www.pexels.com/photo/content-black-men-with-dreadlocks-outside-building-4258258/", image: "https://images.pexels.com/photos/4258258/pexels-photo-4258258.jpeg?auto=compress&cs=tinysrgb&w=1000" },
-  { title: "Locks au naturel", note: "Un style personnel", photographer: "Geansebastian Rodriguez", source: "https://www.pexels.com/photo/black-man-with-dreadlocks-sitting-with-eyes-closed-4083725/", image: "https://images.pexels.com/photos/4083725/pexels-photo-4083725.jpeg?auto=compress&cs=tinysrgb&w=1000" },
-  { title: "Locks affirmées", note: "Une expression singulière", photographer: "Monstera Production", source: "https://www.pexels.com/photo/serious-black-man-with-dreadlocks-in-casual-wear-6311146/", image: "https://images.pexels.com/photos/6311146/pexels-photo-6311146.jpeg?auto=compress&cs=tinysrgb&w=1000" },
+  { title: "Départ en twists", note: "Créer les premières séparations", photographer: "Locksy Shop", source: locksyTariffs, image: "https://static.wixstatic.com/media/c93c1e_cdb745a5c2e14dbbb9eb026cc73b13cd~mv2.png/v1/fill/w_980%2Ch_1307%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c93c1e_cdb745a5c2e14dbbb9eb026cc73b13cd~mv2.png", alt: "Départ de locks en twists avec coiffure protectrice" },
+  { title: "Départ au crochet", note: "Un départ net et défini", photographer: "Locksy Shop", source: locksyTariffs, image: "https://static.wixstatic.com/media/c93c1e_87499fcd0ad74154b0679fcd00a533ad~mv2.jpg/v1/fill/w_736%2Ch_1104%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/c93c1e_87499fcd0ad74154b0679fcd00a533ad~mv2.jpg", alt: "Départ instantané de locks au crochet" },
+  { title: "Retwist & barrels", note: "Reprise des racines et coiffage", photographer: "Locksy Shop", source: locksyTariffs, image: "https://static.wixstatic.com/media/c93c1e_c0ad963a8d1e4a82bdbdec2e42f88b6f~mv2.png/v1/fill/w_980%2Ch_1307%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c93c1e_c0ad963a8d1e4a82bdbdec2e42f88b6f~mv2.png", alt: "Reprise de locks en twists avec coiffure barrels twists" },
+  { title: "Reprise au crochet", note: "Un entretien précis des racines", photographer: "Locksy Shop", source: locksyTariffs, image: "https://static.wixstatic.com/media/c93c1e_9c373e0670444c91b4a8b988b2ae7a35~mv2.png/v1/fill/w_980%2Ch_1307%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c93c1e_9c373e0670444c91b4a8b988b2ae7a35~mv2.png", alt: "Reprise de locks au crochet broderie" },
+  { title: "Latching", note: "Entretenir les repousses", photographer: "Locksy Shop", source: locksyTariffs, image: "https://static.wixstatic.com/media/c93c1e_f238464ee14346318565f614028e5561~mv2.png/v1/fill/w_980%2Ch_1307%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c93c1e_f238464ee14346318565f614028e5561~mv2.png", alt: "Reprise de locks au crochet latching" },
+  { title: "Extensions sur mesure", note: "Ajouter longueur et volume", photographer: "Locksy Shop", source: locksyTariffs, image: "https://static.wixstatic.com/media/c93c1e_6fb7c4ffc8c64fdfa838f55801d72b1a~mv2.png/v1/fill/w_980%2Ch_1307%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c93c1e_6fb7c4ffc8c64fdfa838f55801d72b1a~mv2.png", alt: "Pose d’extensions de locks sur mesure" },
+  { title: "Extensions naturelles", note: "Une longueur déjà préparée", photographer: "Locksy Shop", source: locksyTariffs, image: "https://static.wixstatic.com/media/c93c1e_c3a6d7ab137c4690a69d2dd34a385946~mv2.png/v1/fill/w_980%2Ch_1225%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c93c1e_c3a6d7ab137c4690a69d2dd34a385946~mv2.png", alt: "Pose d’extensions de locks déjà faites" },
+  { title: "Réparation", note: "Renforcer une locks fragilisée", photographer: "Locksy Shop", source: locksyTariffs, image: "https://static.wixstatic.com/media/c93c1e_595f4c44a5ba4613ba5097d64a331bc3~mv2.jpg/v1/fill/w_736%2Ch_641%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/c93c1e_595f4c44a5ba4613ba5097d64a331bc3~mv2.jpg", alt: "Réparation de locks sur la longueur" },
+  { title: "Barrels & vanilles", note: "Une coiffure protectrice", photographer: "Locksy Shop", source: locksyTariffs, image: "https://static.wixstatic.com/media/c93c1e_0cc6c78f4594422e826d73933dbf4716~mv2.png/v1/fill/w_980%2Ch_1307%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c93c1e_0cc6c78f4594422e826d73933dbf4716~mv2.png", alt: "Barrels twists et vanilles sur locks" },
+  { title: "Chignon en fleur", note: "Une attache sculptée", photographer: "Locksy Shop", source: locksyTariffs, image: "https://static.wixstatic.com/media/c93c1e_b19756776e244c608d995bff275e3222~mv2.png/v1/fill/w_980%2Ch_1307%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c93c1e_b19756776e244c608d995bff275e3222~mv2.png", alt: "Coiffure barrels twists avec chignon en fleur" },
 ] as const;
 
-export const heroLockPhoto = {
-  image: "https://images.pexels.com/photos/4129015/pexels-photo-4129015.jpeg?auto=compress&cs=tinysrgb&w=1400",
-  source: "https://www.pexels.com/photo/portrait-photo-of-man-4129015/",
-  photographer: "Jermaine Ulinwa",
-};
+export const heroLockPhoto = lockInspirations[0];
+export const studioLockPhoto = lockInspirations[2];
 
-export const studioLockPhoto = {
-  image: "https://images.pexels.com/photos/18523828/pexels-photo-18523828.jpeg?auto=compress&cs=tinysrgb&w=1400",
-  source: "https://www.pexels.com/photo/barber-making-dreadlocks-on-mans-hair-18523828/",
-  photographer: "Evlogia Pictures",
+export const servicePhotoById: Record<string, (typeof lockInspirations)[number]> = {
+  "starter-locks": lockInspirations[0],
+  retwist: lockInspirations[2],
+  "locs-styling": lockInspirations[9],
+  "entretien-complet": lockInspirations[3],
 };

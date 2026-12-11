@@ -1,0 +1,77 @@
+# merveille. — Hair & Creative Studio
+
+Application Next.js autonome pour le projet Merveille. Elle est rangée dans `merveille-studio/` afin de préserver l’application Angular/Spring Boot du dépôt parent.
+
+## Démarrer en local
+
+Prérequis : Node.js 20.9 ou plus récent et npm.
+
+```bash
+cd merveille-studio
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Ouvrir http://localhost:3000. Sans configuration Supabase, les pages éditoriales et les données de démonstration sont visibles ; la réservation affiche clairement qu’elle ne peut pas enregistrer de demande.
+
+## Stack et architecture
+
+- Next.js App Router, React, TypeScript strict, Tailwind CSS et CSS éditorial, Framer Motion disponible pour les transitions, Lucide.
+- Supabase Auth, PostgreSQL, RLS et Storage. Les opérations sensibles passent par des fonctions SQL `SECURITY DEFINER` ou par des Server Actions contrôlées.
+- Les dates sont calculées dans le fuseau `Europe/Paris`. Une contrainte d’exclusion PostgreSQL bloque les chevauchements, y compris les demandes en attente, avec 15 minutes de battement.
+- Les polices Playfair Display, Space Grotesk et DM Mono sont chargées via `next/font`.
+
+## Configuration Supabase
+
+1. Créer un projet Supabase.
+2. Copier `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` depuis le panneau Connect du projet.
+3. Appliquer toutes les migrations `supabase/migrations/` avec la CLI Supabase. Elles créent les tables, les fonctions de créneaux, la contrainte anti-chevauchement, les politiques RLS, le bucket `studio-media`, les horaires et le champ de crédit artiste/photographe du portfolio.
+4. Les prestations sont préchargées par la migration. `supabase/seed.sql` ajoute des placeholders de portfolio non publiés ; ne pas le charger si les données de production sont déjà gérées.
+5. Ajouter des réalisations depuis l’administration avec les fichiers dont vous détenez les droits. Le champ « Crédit artiste / photographe » est facultatif et s’affiche dans le portfolio public lorsqu’il est renseigné.
+6. Créer le compte Merveille via Supabase Auth, puis attribuer le rôle administrateur dans un environnement sécurisé :
+
+```sql
+update auth.users
+set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+where email = 'ADRESSE_DU_COMPTE';
+```
+
+Le rôle est lu dans `app_metadata`, que l’utilisateur ne peut pas modifier lui-même. L’application utilise la clé publishable avec les politiques RLS ; aucune clé secrète Supabase n’est nécessaire dans le runtime courant. Les clés `secret` Supabase ne doivent jamais être préfixées par `NEXT_PUBLIC_` ni copiées dans le navigateur.
+
+## Emails
+
+Pour envoyer un reçu de demande, renseigner `RESEND_API_KEY` et `EMAIL_FROM`. Le reçu indique que la demande est en attente de confirmation. Si l’envoi échoue ou si Resend n’est pas configuré, la réservation déjà enregistrée reste présente et l’interface fournit le lien de gestion.
+
+## Variables
+
+Voir `.env.example`. `DEMO_MODE=true` désactive l’indexation. Ne committer aucun fichier `.env.local` ni secret.
+
+## Vérification
+
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+Les tests Vitest couvrent la validation du payload. Les tests Playwright couvrent la page publique et le menu mobile. Les parcours de réservation avec base réelle, les doubles demandes simultanées, l’authentification et les politiques RLS restent à valider avec un projet Supabase configuré.
+
+## Mise en production
+
+1. Valider les prix, les durées, les disponibilités, les textes juridiques et les informations de contact.
+2. Remplacer les images de démonstration par des images autorisées et vérifier les textes alternatifs.
+3. Définir les variables dans Vercel, appliquer les migrations sur le projet Supabase de production et promouvoir le rôle administrateur.
+4. Régler `NEXT_PUBLIC_APP_URL` sur le domaine final, puis `DEMO_MODE=false`.
+5. Tester une réservation, la confirmation administrative, l’annulation, les emails et les changements d’heure avant d’ouvrir les réservations.
+
+## Limites actuelles
+
+- Les textes légaux sont des brouillons à compléter. Aucune adresse, localisation, coordonnée ou preuve sociale n’a été inventée.
+- Les photos et tarifs visibles sont des exemples explicitement signalés.
+- Le calendrier admin présente les rendez-vous en liste ; le calendrier mensuel, les rappels, la modification sécurisée d’horaire par le client et les emails de confirmation/refus/annulation restent à finaliser.
+- Les tests d’intégration/e2e, la limitation anti-abus au niveau edge, et la mesure Lighthouse ne sont pas inclus dans cette première implémentation.
+- Aucune configuration externe ni déploiement public n’a été effectué.

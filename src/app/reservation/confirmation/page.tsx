@@ -1,0 +1,3 @@
+import Link from "next/link";import {SiteShell} from "@/components/site-shell";
+export const metadata={title:"Confirmation de demande",robots:{index:false,follow:false}};
+export default function Confirmation(){return <SiteShell><main className="wrap" style={{minHeight:"65vh",paddingTop:90,maxWidth:800}}><span className="eyebrow">Demande enregistrée</span><h1>Merci,<br/><em>à bientôt.</em></h1><p>Votre demande apparaît en attente de confirmation. Consultez le message affiché après l’envoi pour conserver votre lien personnel de gestion.</p><Link className="button" href="/">Retour à l’accueil ↗</Link></main></SiteShell>}

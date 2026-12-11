@@ -1,0 +1,3 @@
+import Link from "next/link";import {SiteShell} from "@/components/site-shell";
+export const metadata={title:"Contact"};
+export default function Contact(){return <SiteShell><main className="wrap" style={{minHeight:"65vh",paddingTop:80,maxWidth:900}}><span className="eyebrow">Une question ?</span><h1>On en<br/><em>parle.</em></h1><p>Pour demander un rendez-vous, le formulaire de réservation est le moyen le plus simple. Merveille répondra après avoir vérifié ses disponibilités.</p><Link className="button" href="/reservation">Accéder aux réservations ↗</Link><p className="notice" style={{marginTop:30}}>Les coordonnées et réseaux sociaux seront ajoutés ici lorsqu’ils auront été communiqués.</p></main></SiteShell>}

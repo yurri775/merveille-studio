@@ -1,0 +1,2 @@
+import Link from "next/link";
+export function SiteFooter(){return <footer className="wrap"><div className="footer-inner"><div><Link className="brand" href="/">merveille<span>.</span></Link><div className="notice">Hair & Creative Studio · L’art des racines.</div></div><div className="footer-links"><Link href="/prestations">Prestations</Link><Link href="/contact">Contact</Link><Link href="/mentions-legales">Mentions légales</Link><Link href="/confidentialite">Confidentialité</Link></div><span className="caption">© merveille. 2026</span></div></footer>}

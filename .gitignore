@@ -1,0 +1,14 @@
+.next/
+node_modules/
+out/
+coverage/
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.tsbuildinfo
+.github/modernize/
+test-results/
+playwright-report/
+/playwright
+/merveille-studio@0.1.0

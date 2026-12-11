@@ -32,19 +32,23 @@ export default async function Home() {
           </Reveal>
 
           <Reveal className="hero-visual" delay={0.12}>
-            <Image
-              className="hero-image"
-              src={heroLockPhoto.image}
-              alt={heroLockPhoto.alt}
-              fill
-              priority
-              sizes="(max-width:760px) 90vw, 48vw"
-            />
+            <video
+              className="hero-image hero-video"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={heroLockPhoto.image}
+              aria-label="Vidéo de reprise de locks en twists, référence Locksy Shop"
+            >
+              <source src="/videos/locksy-reprise-twists.mp4" type="video/mp4" />
+            </video>
             <div className="hero-stamp" aria-hidden="true"><span>soin<br />&amp;<br />expression</span></div>
             <div className="hero-note">
-              <span className="caption">Coiffure de référence · 01</span>
+              <span className="caption">Video de reference · 01</span>
               <div className="serif hero-note-title">La beauté du geste</div>
-              <a className="caption hero-photo-credit" href={heroLockPhoto.source} target="_blank" rel="noreferrer">Référence coiffure · {heroLockPhoto.credit}</a>
+              <a className="caption hero-photo-credit" href={heroLockPhoto.source} target="_blank" rel="noreferrer">Video de reference · Locksy Shop</a>
             </div>
             <span className="hero-index caption">Locks · Carnet créatif</span>
           </Reveal>

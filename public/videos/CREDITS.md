@@ -1,0 +1,1 @@
+Opening video reference: Locksy Shop (Reprise en twist), source clip published on https://www.locksyshop.com/ and self-hosted for the Merveille studio homepage. It is credited in the homepage hero and is not represented as a Merveille production.

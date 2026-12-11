@@ -69,6 +69,9 @@
 .empty-portfolio{padding:42px 0 100px;border-top:1px solid var(--line)}
 .empty-portfolio p{font:italic 28px var(--font-serif)}
 .hero-photo-credit{display:block;width:fit-content;margin-top:8px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.hero-visual{background:#332c28 url('/images/locksy/01-depart-twists.jpg') center 36%/cover no-repeat}
+.hero-video{display:block}
+@media(prefers-reduced-motion:reduce){.hero-video{display:none}}
 @media(max-width:1000px){.inspiration-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.inspiration-card img{height:310px}.topbar nav{gap:18px;font-size:12px}}
 @media(max-width:760px){.inspiration-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px;padding-top:10px}.inspiration-card img{height:300px}.inspiration-meta h2{font-size:21px}.inspiration-cta{align-items:flex-start;flex-direction:column;padding:20px 0 70px}}
 @media(max-width:420px){.inspiration-card img{height:240px}.inspiration-meta h2{font-size:19px}.photo-credit{font-size:8px}}

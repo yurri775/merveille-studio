@@ -39,9 +39,14 @@ where email = 'ADRESSE_DU_COMPTE';
 
 Le rôle est lu dans `app_metadata`, que l’utilisateur ne peut pas modifier lui-même. L’application utilise la clé publishable avec les politiques RLS ; aucune clé secrète Supabase n’est nécessaire dans le runtime courant. Les clés `secret` Supabase ne doivent jamais être préfixées par `NEXT_PUBLIC_` ni copiées dans le navigateur.
 
-## Emails
+## Notifications et gestion de rendez-vous
 
-Pour envoyer un reçu de demande, renseigner `RESEND_API_KEY` et `EMAIL_FROM`. Le reçu indique que la demande est en attente de confirmation. Si l’envoi échoue ou si Resend n’est pas configuré, la réservation déjà enregistrée reste présente et l’interface fournit le lien de gestion.
+- E-mails : configurer `RESEND_API_KEY`, `EMAIL_FROM` (expéditeur vérifié) et `STUDIO_EMAIL`.
+- SMS : configurer un compte Twilio puis `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER` et `STUDIO_PHONE`. Utiliser des numéros au format international E.164, par exemple `+33612345678`.
+- `NEXT_PUBLIC_APP_URL` doit être le domaine public du site en production pour que les liens reçus par e-mail et SMS fonctionnent.
+- Le client reçoit une preuve de demande en attente, puis une notification si Merveille confirme ou refuse. Merveille reçoit la nouvelle demande. Les changements et annulations sont notifiés aux deux parties. Le formulaire demande l’accord explicite pour les SMS transactionnels ; aucun SMS publicitaire n’est envoyé.
+- Le lien personnel du client permet de consulter son rendez-vous, demander un autre créneau disponible ou annuler jusqu’à 24 heures avant l’horaire. Une nouvelle date retourne en attente jusqu’à validation de Merveille.
+- Les rendez-vous restent enregistrés même si un fournisseur est absent ou refuse un message. L’écran indique si l’e-mail et le SMS client ont été envoyés. Les variables de notification doivent être configurées pour activer ces envois.
 
 ## Variables
 
@@ -72,6 +77,6 @@ Les tests Vitest couvrent la validation du payload. Les tests Playwright couvren
 
 - Les textes légaux sont des brouillons à compléter. Aucune adresse, localisation, coordonnée ou preuve sociale n’a été inventée.
 - Les photos et tarifs visibles sont des exemples explicitement signalés.
-- Le calendrier admin présente les rendez-vous en liste ; le calendrier mensuel, les rappels, la modification sécurisée d’horaire par le client et les emails de confirmation/refus/annulation restent à finaliser.
+- Le calendrier admin présente les rendez-vous en liste ; rappels automatiques avant le jour du rendez-vous restent à finaliser.
 - Les tests d’intégration/e2e, la limitation anti-abus au niveau edge, et la mesure Lighthouse ne sont pas inclus dans cette première implémentation.
 - Aucune configuration externe ni déploiement public n’a été effectué.

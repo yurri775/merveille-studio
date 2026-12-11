@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/admin";
+import { sendBookingNotifications, type BookingNoticeEvent } from "@/lib/booking-notifications";
 
 export async function login(form:FormData){
   if(!process.env.NEXT_PUBLIC_SUPABASE_URL||!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)redirect("/admin/login?error=config");
@@ -26,11 +27,17 @@ export async function saveService(form:FormData){
 export async function updateBookingStatus(form:FormData){
   const {supabase}=await requireAdmin();const id=String(form.get("id"));const status=String(form.get("status"));
   if(!z.string().uuid().safeParse(id).success||!z.enum(["confirmed","declined","cancelled","completed"]).safeParse(status).success)redirect("/admin/bookings?error=validation");
-  const {data:booking}=await supabase.from("bookings").select("status").eq("id",id).single();
+  const {data:booking}=await supabase.from("bookings").select("id,status,customer_name,customer_email,customer_phone,customer_sms_consent,service_id,starts_at").eq("id",id).single();
   const transitions:Record<string,string[]>={pending:["confirmed","declined","cancelled"],confirmed:["cancelled","completed"]};
   if(!booking||!transitions[booking.status]?.includes(status))redirect("/admin/bookings?error=transition");
   const {error}=await supabase.from("bookings").update({status,updated_at:new Date().toISOString()}).eq("id",id).eq("status",booking.status);
-  redirect(error?"/admin/bookings?error=save":"/admin/bookings?saved=1");
+  if(error)redirect("/admin/bookings?error=save");
+  if(status!=="completed"){
+    const {data:service}=await supabase.from("services").select("name").eq("id",booking.service_id).maybeSingle();
+    const event=status as BookingNoticeEvent;
+    await sendBookingNotifications({event,name:booking.customer_name,email:booking.customer_email,phone:booking.customer_phone,smsConsent:booking.customer_sms_consent,service:service?.name||booking.service_id,startsAt:booking.starts_at,manageUrl:""});
+  }
+  redirect("/admin/bookings?saved=1");
 }
 export async function addAvailability(form:FormData){
  const {supabase}=await requireAdmin();const weekday=Number(form.get("weekday"));const opens_at=String(form.get("opens_at"));const closes_at=String(form.get("closes_at"));

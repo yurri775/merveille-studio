@@ -321,6 +321,17 @@ footer{padding-top:28px;padding-bottom:30px}
   .inspiration-meta h2{font-size:17px}
 }
 
+/* Mobile navigation drawer: keep the page in place and contain every link. */
+@media(max-width:760px){
+  .topbar{backdrop-filter:none}
+  .topbar .mobile-nav[open]{z-index:31}
+  .topbar .mobile-nav[open]::before{content:"";position:fixed;inset:68px 0 0;background:rgba(25,23,21,.34);z-index:20}
+  .topbar .mobile-menu-toggle{position:relative;z-index:22}
+  .topbar .mobile-menu{position:fixed;top:68px;right:0;bottom:0;left:auto;width:min(88vw,360px);max-width:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:16px 22px calc(24px + env(safe-area-inset-bottom));background:var(--paper);border-left:1px solid var(--line);border-bottom:0;box-shadow:-14px 0 30px rgba(25,23,21,.12);z-index:21}
+  .topbar .mobile-menu>a:not(.nav-cta){display:flex;align-items:center;min-height:60px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.35}
+  .topbar .mobile-menu>.nav-cta{margin-top:22px;min-height:54px}
+}
+
 .manage-page{max-width:820px;min-height:65vh;padding-top:74px;padding-bottom:90px}
 .manage-page>h1,.privacy-page>h1{font-size:clamp(54px,8vw,82px);line-height:.98}
 .manage-card{max-width:680px;margin:26px 0 0;padding:24px;border:1px solid var(--line);background:var(--cream)}

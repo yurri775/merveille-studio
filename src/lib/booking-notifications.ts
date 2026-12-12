@@ -82,10 +82,18 @@ function normalizeE164(value: string | undefined) {
   return /^\+[1-9]\d{7,14}$/.test(normalized) ? normalized : null;
 }
 
+function normalizeSmsSender(value: string | undefined) {
+  const phone = normalizeE164(value);
+  if (phone) return phone;
+  const senderId = value?.trim();
+  return senderId && /^[A-Za-z0-9]{3,11}$/.test(senderId) && /[A-Za-z]/.test(senderId) ? senderId : null;
+}
+
 async function sendSms(to: string | undefined, body: string) {
-  const { TWILIO_ACCOUNT_SID: accountSid, TWILIO_AUTH_TOKEN: authToken, TWILIO_FROM_NUMBER: from } = process.env;
+  const { TWILIO_ACCOUNT_SID: accountSid, TWILIO_AUTH_TOKEN: authToken } = process.env;
+  const from = process.env.TWILIO_SENDER_ID || process.env.TWILIO_FROM_NUMBER;
   const recipient = normalizeE164(to);
-  const sender = normalizeE164(from);
+  const sender = normalizeSmsSender(from);
   if (!recipient || !sender || !accountSid || !authToken) return false;
   try {
     const auth = Buffer.from(`${accountSid}:${authToken}`).toString("base64");

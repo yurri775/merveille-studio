@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { sendBookingNotifications } from "@/lib/booking-notifications";
 import { bookingRequestSchema } from "@/lib/validation/booking";
+import { getSiteUrl } from "@/lib/site-url";
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
@@ -45,7 +46,7 @@ export async function POST(request: Request) {
     smsConsent: parsed.data.smsConsent,
     service: service?.name || parsed.data.serviceId,
     startsAt: parsed.data.startsAt,
-    manageUrl: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/reservation/manage?token=${data?.manage_token}`,
+    manageUrl: `${getSiteUrl()}/reservation/manage?token=${data?.manage_token}`,
   });
 
   return NextResponse.json({ bookingId: data?.id, manageToken: data?.manage_token, status: "pending", serviceName: service?.name || parsed.data.serviceId, notifications: { client: notifications.client } }, { status: 201 });

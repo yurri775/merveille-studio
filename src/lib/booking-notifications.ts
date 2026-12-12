@@ -1,4 +1,5 @@
 import "server-only";
+import { getSiteUrl } from "@/lib/site-url";
 
 export type BookingNoticeEvent = "requested" | "confirmed" | "declined" | "cancelled" | "rescheduled";
 
@@ -71,12 +72,24 @@ async function sendEmail(to: string | undefined, subject: string, html: string) 
   }
 }
 
+function normalizeE164(value: string | undefined) {
+  if (!value) return null;
+  const compact = value.trim().replace(/[\s().-]/g, "");
+  let normalized = compact;
+  if (/^0[1-9]\d{8}$/.test(compact)) normalized = `+33${compact.slice(1)}`;
+  else if (/^0033[1-9]\d{8}$/.test(compact)) normalized = `+${compact.slice(2)}`;
+  else if (/^33[1-9]\d{8}$/.test(compact)) normalized = `+${compact}`;
+  return /^\+[1-9]\d{7,14}$/.test(normalized) ? normalized : null;
+}
+
 async function sendSms(to: string | undefined, body: string) {
   const { TWILIO_ACCOUNT_SID: accountSid, TWILIO_AUTH_TOKEN: authToken, TWILIO_FROM_NUMBER: from } = process.env;
-  if (!to || !accountSid || !authToken || !from) return false;
+  const recipient = normalizeE164(to);
+  const sender = normalizeE164(from);
+  if (!recipient || !sender || !accountSid || !authToken) return false;
   try {
     const auth = Buffer.from(`${accountSid}:${authToken}`).toString("base64");
-    const form = new URLSearchParams({ To: to, From: from, Body: body });
+    const form = new URLSearchParams({ To: recipient, From: sender, Body: body });
     const response = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Messages.json`, {
       method: "POST",
       headers: { Authorization: `Basic ${auth}`, "Content-Type": "application/x-www-form-urlencoded" },
@@ -94,7 +107,7 @@ function emailHtml(greeting: string, message: string, booking: BookingNotice, is
   const service = safeHtml(booking.service);
   const name = safeHtml(booking.name);
   const isFinalClientUpdate = booking.event === "declined" || booking.event === "cancelled";
-  const action = isStudio ? `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/admin/bookings` : isFinalClientUpdate ? `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/reservation` : booking.manageUrl;
+  const action = isStudio ? `${getSiteUrl()}/admin/bookings` : isFinalClientUpdate ? `${getSiteUrl()}/reservation` : booking.manageUrl;
   const actionLabel = isStudio ? "Ouvrir les rendez-vous" : isFinalClientUpdate ? "Choisir un nouveau rendez-vous" : "Gérer ou annuler mon rendez-vous";
   const actionLink = action ? `<p><a href="${safeHtml(action)}" style="display:inline-block;background:#542b35;color:#fff;padding:12px 18px;text-decoration:none">${actionLabel}</a></p>` : "";
   const oldLinkHint = !isStudio && !action && !isFinalClientUpdate ? "Utilisez aussi le lien de gestion reçu dans le premier e-mail." : "";
@@ -106,9 +119,9 @@ export async function sendBookingNotifications(booking: BookingNotice): Promise<
   const date = formatDate(booking.startsAt);
   const studioEmail = process.env.STUDIO_EMAIL;
   const studioPhone = process.env.STUDIO_PHONE;
-  const clientActionUrl = booking.event === "declined" || booking.event === "cancelled" ? `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/reservation` : booking.manageUrl;
+  const clientActionUrl = booking.event === "declined" || booking.event === "cancelled" ? `${getSiteUrl()}/reservation` : booking.manageUrl;
   const clientSms = booking.smsConsent ? sendSms(booking.phone, `merveille. — ${message.clientText} ${booking.service}, ${date}.${clientActionUrl ? ` ${booking.event === "declined" || booking.event === "cancelled" ? "Reprendre:" : "Gérer:"} ${clientActionUrl}` : " Consultez le lien reçu par e-mail pour le gérer."}`) : Promise.resolve(false);
-  const studioSms = sendSms(studioPhone, `${message.studioText} ${booking.name} — ${booking.service}, ${date}. ${process.env.NEXT_PUBLIC_APP_URL || ""}/admin/bookings`);
+  const studioSms = sendSms(studioPhone, `${message.studioText} ${booking.name} — ${booking.service}, ${date}. ${getSiteUrl()}/admin/bookings`);
   const [clientEmail, studioEmailSent, clientSmsSent, studioSmsSent] = await Promise.all([
     sendEmail(booking.email, message.clientSubject, emailHtml(`Bonjour ${booking.name},`, message.clientText, booking, false)),
     sendEmail(studioEmail, message.studioSubject, emailHtml("Bonjour Merveille,", message.studioText, booking, true)),

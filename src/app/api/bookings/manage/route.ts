@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { sendBookingNotifications } from "@/lib/booking-notifications";
+import { getSiteUrl } from "@/lib/site-url";
 
 const tokenSchema = z.string().regex(/^[a-f0-9]{64}$/);
 const requestSchema = z.discriminatedUnion("action", [
@@ -42,7 +43,7 @@ export async function POST(request: Request) {
     await sendBookingNotifications({
       event: "cancelled", name: booking.customer_name, email: booking.customer_email, phone: booking.customer_phone,
       smsConsent: booking.customer_sms_consent, service: booking.service_name, startsAt: booking.starts_at,
-      manageUrl: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/reservation`,
+      manageUrl: `${getSiteUrl()}/reservation`,
     });
     return NextResponse.json({ cancelled: true });
   }
@@ -54,7 +55,7 @@ export async function POST(request: Request) {
   await sendBookingNotifications({
     event: "rescheduled", name: booking.customer_name, email: booking.customer_email, phone: booking.customer_phone,
     smsConsent: booking.customer_sms_consent, service: booking.service_name, startsAt: parsed.data.startsAt,
-    manageUrl: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/reservation/manage?token=${parsed.data.token}`,
+    manageUrl: `${getSiteUrl()}/reservation/manage?token=${parsed.data.token}`,
   });
   return NextResponse.json({ rescheduled: true, status: "pending" });
 }

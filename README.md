@@ -1,13 +1,14 @@
 # merveille. — Hair & Creative Studio
 
-Application Next.js autonome pour le projet Merveille. Elle est rangée dans `merveille-studio/` afin de préserver l’application Angular/Spring Boot du dépôt parent.
+Projet web personnel publié : [démo](https://merveille-studio-ashy.vercel.app/) · [fiche portfolio et formulation CV](PORTFOLIO.md) · [dépôt GitHub](https://github.com/yurri775/merveille-studio).
+
+Application Next.js responsive pour les rendez-vous de merveille. Le code de cette application se trouve à la racine de ce dépôt.
 
 ## Démarrer en local
 
 Prérequis : Node.js 20.9 ou plus récent et npm.
 
 ```bash
-cd merveille-studio
 npm install
 cp .env.example .env.local
 npm run dev
@@ -17,7 +18,7 @@ Ouvrir http://localhost:3000. Sans configuration Supabase, les pages éditoriale
 
 ## Stack et architecture
 
-- Next.js App Router, React, TypeScript strict, Tailwind CSS et CSS éditorial, Framer Motion disponible pour les transitions, Lucide.
+- Next.js App Router, React, TypeScript strict, CSS personnalisée, Framer Motion pour les transitions et Lucide.
 - Supabase Auth, PostgreSQL, RLS et Storage. Les opérations sensibles passent par des fonctions SQL `SECURITY DEFINER` ou par des Server Actions contrôlées.
 - Les dates sont calculées dans le fuseau `Europe/Paris`. Une contrainte d’exclusion PostgreSQL bloque les chevauchements, y compris les demandes en attente, avec 15 minutes de battement.
 - Les polices Playfair Display, Space Grotesk et DM Mono sont chargées via `next/font`.
@@ -42,7 +43,7 @@ Le rôle est lu dans `app_metadata`, que l’utilisateur ne peut pas modifier lu
 ## Notifications et gestion de rendez-vous
 
 - E-mails : configurer `RESEND_API_KEY`, `EMAIL_FROM` (expéditeur vérifié) et `STUDIO_EMAIL`.
-- SMS : configurer un compte Twilio puis `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER` et `STUDIO_PHONE`. Utiliser des numéros au format international E.164, par exemple `+33612345678`.
+- SMS : configurer un compte Twilio puis `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_SENDER_ID` et `STUDIO_PHONE`. En France, l’identifiant de marque doit suivre les exigences Twilio et des opérateurs.
 - `NEXT_PUBLIC_APP_URL` doit être le domaine public du site en production pour que les liens reçus par e-mail et SMS fonctionnent.
 - Le client reçoit une preuve de demande en attente, puis une notification si Merveille confirme ou refuse. Merveille reçoit la nouvelle demande. Les changements et annulations sont notifiés aux deux parties. Le formulaire demande l’accord explicite pour les SMS transactionnels ; aucun SMS publicitaire n’est envoyé.
 - Le lien personnel du client permet de consulter son rendez-vous, demander un autre créneau disponible ou annuler jusqu’à 24 heures avant l’horaire. Une nouvelle date retourne en attente jusqu’à validation de Merveille.
